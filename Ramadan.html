@@ -17,7 +17,7 @@
       --bg: #f8fafc;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -38,6 +38,31 @@
       border: 2px solid var(--border);
       padding: 28px 32px;
       box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid #86efac;
+      border-radius: 4px;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-back:hover {
+      background: #dcfce7;
     }
 
     .form-header {
@@ -249,9 +274,16 @@
 
     .actions-bar {
       display: flex;
-      justify-content: flex-end;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
       margin-top: 20px;
+    }
+
+    .actions-right {
+      display: flex;
+      gap: 10px;
     }
 
     button {
@@ -296,6 +328,7 @@
         max-width: 100%;
         padding: 16px;
       }
+      .top-nav,
       .actions-bar {
         display: none;
       }
@@ -306,301 +339,3 @@
         border-bottom: 1px dotted #334155;
         border-radius: 0;
         padding: 2px 4px;
-      }
-    }
-  </style>
-</head>
-<body>
-  <form class="form-container" id="ihyaForm" onsubmit="return false;">
-    <header class="form-header">
-      <h1>Borang Ihya' Ramadhan</h1>
-      <div class="hijri">1448H / 2027M</div>
-      <div class="surau">Surau Taman Pandan Mewah</div>
-      <div class="location">Ampang, Selangor</div>
-    </header>
-
-    <!-- ITEM 1 -->
-    <section class="section-block" id="item-1">
-      <div class="section-title">1. Penajaan Berbuka Puasa / Iftar</div>
-      <div class="section-body">
-        <p class="desc-text">
-          Untuk mengurus, membekal dan menyediakan Juadah berbuka puasa (Iftar Jamae) termasuk minuman sejuk seramai +/- 80 orang dianggarkan RM1800. Pengurusan Surau Pandan Mewah mengambil pendekatan menawarkan menaja berbuka puasa secara berkongsi seramai mungkin untuk menaja Berbuka Puasa (iftar) secara jualan lot:
-        </p>
-
-        <div class="lot-box">
-          <div class="lot-rate-label">1 (satu) lot</div>
-          <div class="lot-rate-value">
-            : RM180.00
-            <span class="lot-rate-sub">(Ringgit Malaysia satu ratus lapan puluh)</span>
-          </div>
-        </div>
-
-        <p class="note-text">
-          Urusetia akan mengumpulkan setiap lot yang di terima sehingga mencapai 10 lot ia itu RM 1800.00 untuk kos penajaan berbuka puasa pada hari tersebut
-        </p>
-
-        <p class="pledge-intro">
-          Saya/kami dengan ini seikhlas hati menaja untuk berbuka puasa sebanyak amaun yang di nyatakan
-        </p>
-
-        <table class="form-table">
-          <tr>
-            <td class="field-label">Nama Penuh</td>
-            <td class="colon">:</td>
-            <td colspan="2"><input type="text" name="item1_nama" placeholder="Masukkan nama penuh" /></td>
-          </tr>
-          <tr>
-            <td class="field-label">No. H/Phone</td>
-            <td class="colon">:</td>
-            <td colspan="2"><input type="tel" name="item1_hp" placeholder="Contoh: 012-3456789" /></td>
-          </tr>
-          <tr>
-            <td class="field-label">Bil. Lot di taja</td>
-            <td class="colon">:</td>
-            <td>
-              <div class="inline-group">
-                <span>Lot:</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="1"
-                  id="item1_lot"
-                  class="short-input"
-                  placeholder="0"
-                  oninput="calcItem1()"
-                />
-              </div>
-            </td>
-            <td>
-              <div class="inline-group">
-                <span>RM</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  id="item1_rm"
-                  class="rm-input"
-                  placeholder="0.00"
-                />
-              </div>
-            </td>
-          </tr>
-        </table>
-      </div>
-    </section>
-
-    <!-- ITEM 3 -->
-    <section class="section-block" id="item-3">
-      <div class="section-title">3. Penajaan Moreh dan Sahur</div>
-      <div class="section-body">
-        <div class="grid-2-col">
-          <div class="package-card">
-            <h4>Moreh</h4>
-            <div class="package-row">
-              <span>1 Lot RM75.00</span>
-              <strong>RM 750.00 / 10 Lot</strong>
-            </div>
-          </div>
-
-          <div class="package-card">
-            <h4>Sahur</h4>
-            <div class="package-row">
-              <span>1 Lot RM65.00</span>
-              <strong>RM 650.00 / 10 Lot</strong>
-            </div>
-            <div class="package-row">
-              <span>*Sahur 10 hari terakhir puasa</span>
-            </div>
-          </div>
-        </div>
-
-        <table class="form-table">
-          <tr>
-            <td class="field-label">Sumbangan Moreh/Sahur</td>
-            <td class="colon">:</td>
-            <td colspan="2">
-              <div class="inline-group">
-                <span>RM</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  id="item3_sumbangan_rm"
-                  class="rm-input"
-                  placeholder="0.00"
-                />
-              </div>
-            </td>
-          </tr>
-        </table>
-
-        <p class="pledge-intro">
-          Dengan ini saya/kami seiklas hati menaja atau menyumbang sebanyak yang di nyatakan
-        </p>
-
-        <table class="form-table">
-          <thead>
-            <tr>
-              <th style="width: 27%;">Kategori</th>
-              <th>Moreh</th>
-              <th>Sahur</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="field-label">Jumlah Tajaan / Sumbangan</td>
-              <td>
-                <div class="inline-group">
-                  <span>RM</span>
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    id="item3_moreh_rm"
-                    class="rm-input"
-                    placeholder="0.00"
-                    oninput="calcItem3Total()"
-                  />
-                </div>
-              </td>
-              <td>
-                <div class="inline-group">
-                  <span>RM</span>
-                  <input
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    id="item3_sahur_rm"
-                    class="rm-input"
-                    placeholder="0.00"
-                    oninput="calcItem3Total()"
-                  />
-                </div>
-              </td>
-            </tr>
-            <tr>
-              <td class="field-label">Nama</td>
-              <td colspan="2"><input type="text" name="item3_nama" placeholder="Masukkan nama" /></td>
-            </tr>
-            <tr>
-              <td class="field-label">No. H/Phone</td>
-              <td colspan="2"><input type="tel" name="item3_hp" placeholder="Contoh: 012-3456789" /></td>
-            </tr>
-          </tbody>
-        </table>
-
-        <p class="note-text" style="margin-top: 10px; margin-bottom: 0;">
-          *Nota:*** Tiada had minima untuk sumbangan
-        </p>
-      </div>
-    </section>
-
-    <!-- ITEM 4 -->
-    <section class="section-block" id="item-4">
-      <div class="section-title">
-        4. Penajaan Saguhati Tadarus Al Quran Muslimin/Muslimat, Saguhati Imam &amp; Bilal Tarawikh, Tazkirah Ramadhan, Saguhati Skuad Ramadhan dan Asnaf &amp; Anak Yatim
-      </div>
-      <div class="section-body">
-        <p class="desc-text">
-          Pengurusan Surau Pandan Mewah mengambil pendekatan menawarkan penajaan program di atas secara jualan lot:
-        </p>
-
-        <div class="lot-box">
-          <div class="lot-rate-label">1 (satu) lot</div>
-          <div class="lot-rate-value">
-            : RM50.00
-            <span class="lot-rate-sub">(Ringgit Malaysia lima puluh sahaja)</span>
-          </div>
-        </div>
-
-        <p class="note-text">
-          Urusetia akan mengumpulkan setiap lot yang di terima sehingga mencapai 20 lot ia itu RM 1000.00 untuk kos penajaan program di atas.
-        </p>
-
-        <p class="pledge-intro">
-          Saya/kami dengan ini seikhlas hati menaja program di atas sebanyak amaun yang di nyatakan
-        </p>
-
-        <table class="form-table">
-          <tr>
-            <td class="field-label">Nama Penuh</td>
-            <td class="colon">:</td>
-            <td colspan="2"><input type="text" name="item4_nama" placeholder="Masukkan nama penuh" /></td>
-          </tr>
-          <tr>
-            <td class="field-label">No. H/Phone</td>
-            <td class="colon">:</td>
-            <td colspan="2"><input type="tel" name="item4_hp" placeholder="Contoh: 012-3456789" /></td>
-          </tr>
-          <tr>
-            <td class="field-label">Bil. Lot di taja</td>
-            <td class="colon">:</td>
-            <td>
-              <div class="inline-group">
-                <span>Lot:</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="1"
-                  id="item4_lot"
-                  class="short-input"
-                  placeholder="0"
-                  oninput="calcItem4()"
-                />
-              </div>
-            </td>
-            <td>
-              <div class="inline-group">
-                <span>RM</span>
-                <input
-                  type="number"
-                  min="0"
-                  step="0.01"
-                  id="item4_rm"
-                  class="rm-input"
-                  placeholder="0.00"
-                />
-              </div>
-            </td>
-          </tr>
-        </table>
-      </div>
-    </section>
-
-    <div class="actions-bar">
-      <button type="reset" class="btn-reset">Kosongkan Borang</button>
-      <button type="button" class="btn-print" onclick="window.print()">Cetak / Simpan PDF</button>
-    </div>
-  </form>
-
-  <script>
-    function calcItem1() {
-      const lots = parseFloat(document.getElementById("item1_lot").value);
-      const rmField = document.getElementById("item1_rm");
-      if (!isNaN(lots) && lots >= 0) {
-        rmField.value = (lots * 180).toFixed(2);
-      } else {
-        rmField.value = "";
-      }
-    }
-
-    function calcItem3Total() {
-      const moreh = parseFloat(document.getElementById("item3_moreh_rm").value) || 0;
-      const sahur = parseFloat(document.getElementById("item3_sahur_rm").value) || 0;
-      const totalField = document.getElementById("item3_sumbangan_rm");
-      const sum = moreh + sahur;
-      totalField.value = sum > 0 ? sum.toFixed(2) : "";
-    }
-
-    function calcItem4() {
-      const lots = parseFloat(document.getElementById("item4_lot").value);
-      const rmField = document.getElementById("item4_rm");
-      if (!isNaN(lots) && lots >= 0) {
-        rmField.value = (lots * 50).toFixed(2);
-      } else {
-        rmField.value = "";
-      }
-    }
-  </script>
-</body>
-</html>
