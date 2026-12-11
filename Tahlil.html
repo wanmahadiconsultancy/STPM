@@ -1,413 +1,94 @@
 <!DOCTYPE html>
-
 <html lang="ms">
-
 <head>
-
-<meta charset="UTF-8">
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Pendaftaran Tahlil Surau Taman Pandan Mewah</title>
-
-<!-- Tailwind CSS CDN -->
-
-<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-
-body { font-family: 'Inter', sans-serif; }
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Tahlil Surau Taman Pandan Mewah</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
 </head>
-
 <body class="bg-emerald-50 text-slate-800 min-h-screen py-8 px-4 sm:px-6">
 
-
-
-<div class="max-w-xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-emerald-100">
-
-
-<!-- Header / Custom Logo Section -->
-
-<div class="bg-gradient-to-r from-emerald-700 to-teal-800 text-white p-6 text-center relative">
-
-<div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full flex items-center justify-center p-2 shadow-md overflow-hidden">
-
-<!-- Pastikan fail logo anda dinamakan 'logo.png' di dalam repositori GitHub yang sama -->
-
-<img src="logo.png" alt="Logo Surau Taman Pandan Mewah" class="w-full h-full object-contain">
-
-</div>
-
-<h1 class="text-xl sm:text-2xl font-bold tracking-tight">Pendaftaran Tahlil</h1>
-
-<p class="text-emerald-200 text-sm font-medium mt-1">Surau Taman Pandan Mewah</p>
-
-</div>
-
-
-
-<!-- Form Body -->
-
-<form id="tahlilForm" class="p-6 sm:p-8 space-y-6" onsubmit="submitToWhatsApp(event)">
-
-
-<!-- Nama Pemohon -->
-
-<div>
-
-<label for="namaPemohon" class="block text-sm font-semibold text-slate-700 mb-1">Hajat Daripada <span class="text-red-500">*</span></label>
-
-<input type="text" id="namaPemohon" required placeholder="Masukkan nama penuh anda"
-
-class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
-
-</div>
-
-
-
-<!-- No. Telefon -->
-
-<div>
-
-<label for="noTelefon" class="block text-sm font-semibold text-slate-700 mb-1">No. Telefon <span class="text-red-500">*</span></label>
-
-<input type="tel" id="noTelefon" required placeholder="Contoh: 0123456789"
-
-class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
-
-</div>
-
-
-
-<!-- Nama Arwah (1-10) -->
-
-<div>
-
-<label class="block text-sm font-semibold text-slate-700 mb-2">Nama Arwah (1 - 10) <span class="text-red-500">*</span></label>
-
-<p class="text-xs text-slate-500 mb-3">Masukkan nama arwah yang ingin ditahlilkan (Nama Arwah 1 adalah wajib):</p>
-
-
-<div class="space-y-2.5" id="arwahContainer">
-
-<script>
-
-for (let i = 1; i <= 10; i++) {
-
-const isRequired = i === 1 ? 'required' : '';
-
-const labelText = i === 1 ? '(Wajib)' : '(Jika ada)';
-
-document.write(`
-
-<div class="flex items-center space-x-2">
-
-<span class="text-xs font-medium text-slate-400 w-6 text-right">${i}.</span>
-
-<input type="text" id="arwah${i}" ${isRequired} placeholder="Nama Arwah ${i} ${labelText}"
-
-class="w-full px-3.5 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
-
-</div>
-
-`);
-
-}
-
-</script>
-
-</div>
-
-</div>
-
-
-
-<!-- Jenis Sumbangan -->
-
-<div>
-
-<label class="block text-sm font-semibold text-slate-700 mb-2">Jenis Sumbangan <span class="text-red-500">*</span></label>
-
-<div class="grid grid-cols-2 gap-3 mb-4">
-
-<label class="flex items-center space-x-3 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-emerald-50 transition">
-
-<input type="radio" name="jenisSumbangan" value="Kewangan" id="sumbanganKewangan" checked onchange="toggleSumbanganType()" class="text-emerald-600 focus:ring-emerald-500">
-
-<span class="text-sm font-medium text-slate-700">Sumbangan Kewangan</span>
-
-</label>
-
-<label class="flex items-center space-x-3 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-emerald-50 transition">
-
-<input type="radio" name="jenisSumbangan" value="Makanan" id="sumbanganMakanan" onchange="toggleSumbanganType()" class="text-emerald-600 focus:ring-emerald-500">
-
-<span class="text-sm font-medium text-slate-700">Sumbangan Makanan</span>
-
-</label>
-
-</div>
-
-
-
-<!-- Sumbangan Kewangan Section -->
-
-<div id="kewanganSection" class="space-y-3">
-
-<div class="bg-blue-50 border-l-4 border-blue-400 p-3.5 rounded-r-lg text-blue-800 text-xs sm:text-sm">
-
-<p class="font-semibold mb-0.5">Maklumat Akaun Surau:</p>
-
-<p>Bank: <span class="font-bold">Maybank</span></p>
-
-<p>No. Akaun: <span class="font-bold text-base tracking-wide">5622 4551 4498</span></p>
-
-<p class="text-xs text-blue-600 mt-1">*Sila sertakan resit pindahan wang (transfer slip) semasa menghantar borang.</p>
-
-</div>
-
-<div>
-
-<label for="sumbangan" class="block text-sm font-semibold text-slate-700 mb-1">Jumlah Sumbangan (RM)</label>
-
-<div class="relative">
-
-<span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-medium text-sm">RM</span>
-
-<input type="number" id="sumbangan" min="1" step="any" placeholder="0.00" required
-
-class="w-full pl-12 pr-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
-
-</div>
-
-</div>
-
-</div>
-
-
-
-<!-- Sumbangan Makanan Section -->
-
-<div id="makananSection" class="hidden space-y-3">
-
-<div class="bg-emerald-50 border-l-4 border-emerald-400 p-3.5 rounded-r-lg text-emerald-800 text-xs sm:text-sm">
-
-<p class="font-semibold mb-0.5">Maklumat Sumbangan Makanan:</p>
-
-<p>Sila nyatakan butiran makanan yang ingin disumbangkan untuk memudahkan urusan pihak surau.</p>
-
-</div>
-
-<div>
-
-<label for="detailMakanan" class="block text-sm font-semibold text-slate-700 mb-1">Butiran Makanan</label>
-
-<input type="text" id="detailMakanan" placeholder="Cth: Kuih muih / Nasi bungkus (20 pax)"
-
-class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
-
-</div>
-
-</div>
-
-</div>
-
-
-
-<!-- Nota Section -->
-
-<div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-r-lg text-amber-800 text-xs sm:text-sm leading-relaxed">
-
-<p class="font-semibold mb-1">Nota:</p>
-
-<p>Bacaan tahlil arwah akan dipimpin oleh Imam Bertugas selepas solat Magrib/Isyak.</p>
-
-</div>
-
-
-
-<!-- Submit Button -->
-
-<button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-xl shadow-md transition duration-200 flex items-center justify-center space-x-2 text-sm cursor-pointer">
-
-<svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-
-<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-
-</svg>
-
-<span>Hantar Borang (WhatsApp)</span>
-
-</button>
-
-
-
-</form>
-
-
-
-<!-- Footer / Closing -->
-
-<div class="bg-slate-50 px-6 py-5 border-t border-slate-100 text-center space-y-1">
-
-<p class="text-xs sm:text-sm font-semibold text-emerald-800">Jazakumullahu khairan kathira.</p>
-
-<p class="text-xs text-slate-500">Terima kasih atas segala kebaikan.</p>
-
-</div>
-
-
-
-</div>
-
-
-
-<!-- Script to handle dynamic fields & WhatsApp submission -->
-
-<script>
-
-function toggleSumbanganType() {
-
-const isKewangan = document.getElementById('sumbanganKewangan').checked;
-
-const kewanganSection = document.getElementById('kewanganSection');
-
-const makananSection = document.getElementById('makananSection');
-
-const sumbanganInput = document.getElementById('sumbangan');
-
-const detailMakananInput = document.getElementById('detailMakanan');
-
-
-if (isKewangan) {
-
-kewanganSection.classList.remove('hidden');
-
-makananSection.classList.add('hidden');
-
-sumbanganInput.setAttribute('required', 'required');
-
-detailMakananInput.removeAttribute('required');
-
-detailMakananInput.value = '';
-
-} else {
-
-kewanganSection.classList.add('hidden');
-
-makananSection.classList.remove('hidden');
-
-sumbanganInput.removeAttribute('required');
-
-sumbanganInput.value = '';
-
-}
-
-}
-
-
-
-function submitToWhatsApp(event) {
-
-event.preventDefault();
-
-
-
-const phoneSurau = "60126560299";
-
-
-
-const namaPemohon = document.getElementById('namaPemohon').value.trim();
-
-const noTelefon = document.getElementById('noTelefon').value.trim();
-
-const jenisSumbangan = document.querySelector('input[name="jenisSumbangan"]:checked').value;
-
-
-
-let sumbanganInfo = "";
-
-if (jenisSumbangan === "Kewangan") {
-
-const sumbangan = document.getElementById('sumbangan').value.trim();
-
-sumbanganInfo = `Kewangan (RM ${sumbangan})`;
-
-} else {
-
-const detailMakanan = document.getElementById('detailMakanan').value.trim();
-
-sumbanganInfo = `Makanan ${detailMakanan ? '(' + detailMakanan + ')' : ''}`;
-
-}
-
-
-
-let arwahList = "";
-
-let count = 1;
-
-for (let i = 1; i <= 10; i++) {
-
-let val = document.getElementById(`arwah${i}`).value.trim();
-
-if (val !== "") {
-
-arwahList += `${count}. ${val}%0A`;
-
-count++;
-
-}
-
-}
-
-
-
-if (arwahList === "") {
-
-alert("Sila masukkan sekurang-kurangnya Nama Arwah 1.");
-
-return;
-
-}
-
-
-
-let message = `*BORANG PENDAFTARAN TAHLIL*%0A`;
-
-message += `*Surau Taman Pandan Mewah*%0A%0A`;
-
-message += `*Hajat Daripada:* ${namaPemohon}%0A`;
-
-message += `*No. Telefon:* ${noTelefon}%0A%0A`;
-
-message += `*Senarai Nama Arwah:*%0A${arwahList}%0A`;
-
-message += `*Jenis Sumbangan:* ${sumbanganInfo}%0A`;
-
-if (jenisSumbangan === "Kewangan") {
-
-message += `*Info Pembayaran:* Maybank (5622 4551 4498)%0A`;
-
-}
-
-message += `%0A_Jazakumullahu khairan kathira. Terima kasih atas segala kebaikan._`;
-
-
-
-const whatsappURL = `https://wa.me/${phoneSurau}?text=${message}`;
-
-window.open(whatsappURL, '_blank');
-
-}
-
-</script>
-
-</body>
-
-</html>
+    <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-emerald-100">
+        
+        <!-- Header / Custom Logo Section -->
+        <div class="bg-gradient-to-r from-emerald-700 to-teal-800 text-white p-6 text-center relative">
+            <!-- Back Button (Top Left) -->
+            <div class="flex justify-start mb-2">
+                <a href="index.html"
+                   class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                    <span>Kembali ke Utama</span>
+                </a>
+            </div>
+
+            <div class="w-24 h-24 mx-auto mb-4 bg-white rounded-full flex items-center justify-center p-2 shadow-md overflow-hidden">
+                <!-- Pastikan fail logo anda dinamakan 'logo.png' di dalam repositori GitHub yang sama -->
+                <img src="logo.png" alt="Logo Surau Taman Pandan Mewah" class="w-full h-full object-contain">
+            </div>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Pendaftaran Tahlil</h1>
+            <p class="text-emerald-200 text-sm font-medium mt-1">Surau Taman Pandan Mewah</p>
+        </div>
+
+        <!-- Form Body -->
+        <form id="tahlilForm" class="p-6 sm:p-8 space-y-6" onsubmit="submitToWhatsApp(event)">
+            
+            <!-- Nama Pemohon -->
+            <div>
+                <label for="namaPemohon" class="block text-sm font-semibold text-slate-700 mb-1">Hajat Daripada <span class="text-red-500">*</span></label>
+                <input type="text" id="namaPemohon" required placeholder="Masukkan nama penuh anda" 
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+            </div>
+
+            <!-- No. Telefon -->
+            <div>
+                <label for="noTelefon" class="block text-sm font-semibold text-slate-700 mb-1">No. Telefon <span class="text-red-500">*</span></label>
+                <input type="tel" id="noTelefon" required placeholder="Contoh: 0123456789" 
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+            </div>
+
+            <!-- Nama Arwah (1-10) -->
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Nama Arwah (1 - 10) <span class="text-red-500">*</span></label>
+                <p class="text-xs text-slate-500 mb-3">Masukkan nama arwah yang ingin ditahlilkan (Nama Arwah 1 adalah wajib):</p>
+                
+                <div class="space-y-2.5" id="arwahContainer">
+                    <script>
+                        for (let i = 1; i <= 10; i++) {
+                            const isRequired = i === 1 ? 'required' : '';
+                            const labelText = i === 1 ? '(Wajib)' : '(Jika ada)';
+                            document.write(`
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs font-medium text-slate-400 w-6 text-right">${i}.</span>
+                                    <input type="text" id="arwah${i}" ${isRequired} placeholder="Nama Arwah ${i} ${labelText}" 
+                                        class="w-full px-3.5 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+                                </div>
+                            `);
+                        }
+                    </script>
+                </div>
+            </div>
+
+            <!-- Jenis Sumbangan -->
+            <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Jenis Sumbangan <span class="text-red-500">*</span></label>
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <label class="flex items-center space-x-3 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-emerald-50 transition">
+                        <input type="radio" name="jenisSumbangan" value="Kewangan" id="sumbanganKewangan" checked onchange="toggleSumbanganType()" class="text-emerald-600 focus:ring-emerald-500">
+                        <span class="text-sm font-medium text-slate-700">Sumbangan Kewangan</span>
+                    </label>
+                    <label class="flex items-center space-x-3 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-emerald-50 transition">
+                        <input type="radio" name="jenisSumbangan" value="Makanan" id="sumbanganMakanan" onchange="toggleSumbanganType()" class="text-emerald-600 focus:ring-emerald-500">
+                        <span class="text-sm font-medium text-slate-700">Sumbangan Makanan</span>
+                    </label>
+                </div>
+
+                <!-- Sumbangan Kewangan Section -->
+                <div id="kewanganSection" class="space-y-3">
+                    <div class="bg-blue-50 border-l-4 border-blue-400 p-3.5 rounded-r-lg text
