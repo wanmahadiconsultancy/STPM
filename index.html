@@ -23,6 +23,17 @@
             </div>
             <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Pendaftaran Tahlil</h1>
             <p class="text-emerald-200 text-sm font-medium mt-1">Surau Taman Pandan Mewah</p>
+
+            <!-- Link Button to Ramadan.html -->
+            <div class="mt-4">
+                <a href="Ramadan.html"
+                   class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-semibold text-xs sm:text-sm px-4 py-2 rounded-lg shadow transition">
+                    <span>Borang Ihya' Ramadhan</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
         </div>
 
         <!-- Form Body -->
@@ -127,9 +138,14 @@
         </form>
 
         <!-- Footer / Closing -->
-        <div class="bg-slate-50 px-6 py-5 border-t border-slate-100 text-center space-y-1">
+        <div class="bg-slate-50 px-6 py-5 border-t border-slate-100 text-center space-y-2">
             <p class="text-xs sm:text-sm font-semibold text-emerald-800">Jazakumullahu khairan kathira.</p>
             <p class="text-xs text-slate-500">Terima kasih atas segala kebaikan.</p>
+            <div>
+                <a href="Ramadan.html" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 underline">
+                    Pergi ke Borang Ihya' Ramadhan (Ramadan.html)
+                </a>
+            </div>
         </div>
 
     </div>
@@ -195,15 +211,3 @@
             message += `*Hajat Daripada:* ${namaPemohon}%0A`;
             message += `*No. Telefon:* ${noTelefon}%0A%0A`;
             message += `*Senarai Nama Arwah:*%0A${arwahList}%0A`;
-            message += `*Jenis Sumbangan:* ${sumbanganInfo}%0A`;
-            if (jenisSumbangan === "Kewangan") {
-                message += `*Info Pembayaran:* Maybank (5622 4551 4498)%0A`;
-            }
-            message += `%0A_Jazakumullahu khairan kathira. Terima kasih atas segala kebaikan._`;
-
-            const whatsappURL = `https://wa.me/${phoneSurau}?text=${message}`;
-            window.open(whatsappURL, '_blank');
-        }
-    </script>
-</body>
-</html>
