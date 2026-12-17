@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Borang Ihya' Ramadhan 1448H / 2027M - Item 1, 3 &amp; 4</title>
+  <title>Borang Ihya' Ramadhan 1448H / 2027M</title>
   <style>
     :root {
       --primary: #14532d;
@@ -300,9 +300,17 @@
       color: #fff;
     }
 
+    .btn-print:hover {
+      background: #166534;
+    }
+
     .btn-reset {
       background: #fff;
       color: var(--primary);
+    }
+
+    .btn-reset:hover {
+      background: var(--primary-light);
     }
 
     @media (max-width: 640px) {
@@ -339,3 +347,225 @@
         border-bottom: 1px dotted #334155;
         border-radius: 0;
         padding: 2px 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <div class="top-nav">
+      <a href="index.html" class="btn-back">← Kembali ke Halaman Utama</a>
+    </div>
+
+    <header class="form-header">
+      <h1>Borang Penyertaan Ihya' Ramadhan</h1>
+      <div class="hijri">1448H / 2027M</div>
+      <div class="surau">Surau / Masjid [Nama Surau / Masjid]</div>
+      <div class="location">[Alamat / Kawasan]</div>
+    </header>
+
+    <form id="ihyaForm">
+      <!-- 1. PENAAJAN BERBUKA PUASA / IFTAR -->
+      <section class="section-block">
+        <div class="section-title">1. Penajaan Berbuka Puasa / Iftar</div>
+        <div class="section-body">
+          <p class="desc-text">
+            Sumbangan ini bertujuan untuk menampung kos penyediaan juadah berbuka puasa bagi para jemaah sepanjang bulan Ramadhan 1448H.
+          </p>
+
+          <div class="lot-box">
+            <div>
+              <span class="lot-rate-label">Kadar Sumbangan:</span>
+              <span class="lot-rate-sub">Boleh disertai secara individu atau berkongsi lot</span>
+            </div>
+            <div class="lot-rate-value">RM 50.00 / lot</div>
+          </div>
+
+          <p class="pledge-intro">Saya bersetuju untuk menaja seperti maklumat di bawah:</p>
+          <table class="form-table">
+            <tr>
+              <td class="field-label">Nama Penaja</td>
+              <td class="colon">:</td>
+              <td><input type="text" name="iftar_nama" placeholder="Nama penuh penaja" /></td>
+            </tr>
+            <tr>
+              <td class="field-label">No. Telefon</td>
+              <td class="colon">:</td>
+              <td><input type="tel" name="iftar_tel" placeholder="Contoh: 012-3456789" /></td>
+            </tr>
+            <tr>
+              <td class="field-label">Tarikh Pilihan</td>
+              <td class="colon">:</td>
+              <td><input type="text" name="iftar_tarikh" placeholder="Contoh: 10 Ramadhan / 18 Feb 2027" /></td>
+            </tr>
+            <tr>
+              <td class="field-label">Jumlah Lot & Nilai</td>
+              <td class="colon">:</td>
+              <td>
+                <div class="inline-group">
+                  <input type="number" min="0" class="short-input lot-calc" data-rate="50" data-target="iftar_rm" name="iftar_lot" placeholder="0" />
+                  <span>lot × RM 50 = RM</span>
+                  <input type="number" min="0" step="0.01" class="rm-input" id="iftar_rm" name="iftar_rm" placeholder="0.00" />
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. PENAAJAN MOREH -->
+      <section class="section-block">
+        <div class="section-title">2. Penajaan Moreh</div>
+        <div class="section-body">
+          <p class="desc-text">
+            Sumbangan ini bertujuan untuk menyediakan jamuan ringan selepas solat sunat Tarawih bagi para jemaah.
+          </p>
+
+          <div class="grid-2-col">
+            <div class="package-card">
+              <h4>Pakej A (Individu / Lot)</h4>
+              <div class="package-row"><span>Kadar 1 Lot</span><strong>RM 30.00</strong></div>
+              <div class="package-row"><span>Menu</span><strong>Kuih-muih & Air</strong></div>
+            </div>
+            <div class="package-card">
+              <h4>Pakej B (Penajaan Penuh Malam)</h4>
+              <div class="package-row"><span>1 Malam Penuh</span><strong>RM 300.00</strong></div>
+              <div class="package-row"><span>Menu</span><strong>Juadah Berat / Ringan</strong></div>
+            </div>
+          </div>
+
+          <p class="pledge-intro">Maklumat penajaan moreh:</p>
+          <table class="form-table">
+            <tr>
+              <td class="field-label">Nama Penaja</td>
+              <td class="colon">:</td>
+              <td><input type="text" name="moreh_nama" placeholder="Nama penuh penaja" /></td>
+            </tr>
+            <tr>
+              <td class="field-label">No. Telefon</td>
+              <td class="colon">:</td>
+              <td><input type="tel" name="moreh_tel" placeholder="Contoh: 012-3456789" /></td>
+            </tr>
+            <tr>
+              <td class="field-label">Tarikh Pilihan</td>
+              <td class="colon">:</td>
+              <td><input type="text" name="moreh_tarikh" placeholder="Contoh: Malam ke-15 Ramadhan" /></td>
+            </tr>
+            <tr>
+              <td class="field-label">Jumlah Sumbangan</td>
+              <td class="colon">:</td>
+              <td>
+                <div class="inline-group">
+                  <span>RM</span>
+                  <input type="number" min="0" step="0.01" class="rm-input" name="moreh_rm" placeholder="0.00" />
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. PENAAJAN SAHUR -->
+      <section class="section-block">
+        <div class="section-title">3. Penajaan Sahur</div>
+        <div class="section-body">
+          <p class="desc-text">
+            Sumbangan ini dikhususkan untuk penyediaan juadah sahur bagi jemaah yang beriktikaf pada 10 malam terakhir Ramadhan.
+          </p>
+
+          <div class="lot-box">
+            <div>
+              <span class="lot-rate-label">Kadar Sumbangan:</span>
+              <span class="lot-rate-sub">Disediakan sepanjang malam qiamullail / iktikaf</span>
+            </div>
+            <div class="lot-rate-value">RM 30.00 / lot</div>
+          </div>
+
+          <p class="pledge-intro">Maklumat penajaan sahur:</p>
+          <table class="form-table">
+            <tr>
+              <td class="field-label">Nama Penaja</td>
+              <td class="colon">:</td>
+              <td><input type="text" name="sahur_nama" placeholder="Nama penuh penaja" /></td>
+            </tr>
+            <tr>
+              <td class="field-label">No. Telefon</td>
+              <td class="colon">:</td>
+              <td><input type="tel" name="sahur_tel" placeholder="Contoh: 012-3456789" /></td>
+            </tr>
+            <tr>
+              <td class="field-label">Jumlah Lot & Nilai</td>
+              <td class="colon">:</td>
+              <td>
+                <div class="inline-group">
+                  <input type="number" min="0" class="short-input lot-calc" data-rate="30" data-target="sahur_rm" name="sahur_lot" placeholder="0" />
+                  <span>lot × RM 30 = RM</span>
+                  <input type="number" min="0" step="0.01" class="rm-input" id="sahur_rm" name="sahur_rm" placeholder="0.00" />
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. PENAAJAN SAGUHATI TADARUS AL-QURAN -->
+      <section class="section-block">
+        <div class="section-title">4. Penajaan Saguhati Tadarus Al-Quran</div>
+        <div class="section-body">
+          <p class="desc-text">
+            Sumbangan ini bagi menghargai dan meraikan para peserta tadarus Al-Quran (muslimin, muslimat & kanak-kanak) semasa majlis khatam Al-Quran.
+          </p>
+
+          <p class="note-text">
+            * Nota: Sebarang jumlah sumbangan ikhlas amat dialu-alukan.
+          </p>
+
+          <table class="form-table">
+            <tr>
+              <td class="field-label">Nama Penaja</td>
+              <td class="colon">:</td>
+              <td><input type="text" name="tadarus_nama" placeholder="Nama penuh penaja / niat untuk arwah" /></td>
+            </tr>
+            <tr>
+              <td class="field-label">No. Telefon</td>
+              <td class="colon">:</td>
+              <td><input type="tel" name="tadarus_tel" placeholder="Contoh: 012-3456789" /></td>
+            </tr>
+            <tr>
+              <td class="field-label">Jumlah Sumbangan</td>
+              <td class="colon">:</td>
+              <td>
+                <div class="inline-group">
+                  <span>RM</span>
+                  <input type="number" min="0" step="0.01" class="rm-input" name="tadarus_rm" placeholder="0.00" />
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <div class="actions-bar">
+        <span class="note-text" style="margin:0;">Sila cetak atau simpan sebagai PDF selepas mengisi borang.</span>
+        <div class="actions-right">
+          <button type="reset" class="btn-reset">Set Semula</button>
+          <button type="button" class="btn-print" onclick="window.print()">Cetak Borang</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    document.querySelectorAll('.lot-calc').forEach(function (input) {
+      input.addEventListener('input', function () {
+        const qty = parseFloat(this.value) || 0;
+        const rate = parseFloat(this.dataset.rate) || 0;
+        const target = document.getElementById(this.dataset.target);
+        if (target) {
+          target.value = qty > 0 ? (qty * rate).toFixed(2) : '';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
