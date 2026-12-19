@@ -90,5 +90,121 @@
                 </div>
 
                 <!-- Sumbangan Kewangan Section -->
-                <div id="kewanganSection" class="space-y-3">
-                    <div class="bg-blue-50 border-l-4 border-blue-400 p-3.5 rounded-r-lg text
+                <div id="kewanganSection" class="space-y-3 bg-emerald-50/60 border border-emerald-100 p-4 rounded-xl">
+                    <div class="bg-blue-50 border-l-4 border-blue-400 p-3.5 rounded-r-lg text-xs text-slate-700 space-y-1">
+                        <p class="font-semibold text-blue-900">Maklumat Akaun Bank Surau:</p>
+                        <p>Bank: <span class="font-semibold">[NAMA BANK SURAU]</span></p>
+                        <p>No. Akaun: <span class="font-semibold tracking-wide">[NO. AKAUN BANK SURAU]</span></p>
+                        <p>Penama: <span class="font-semibold">[NAMA PENERIMA / SURAU]</span></p>
+                        <p class="text-slate-500 pt-1">Sila lampirkan resit pemindahan wang di WhatsApp selepas menghantar borang.</p>
+                    </div>
+
+                    <div>
+                        <label for="jumlahSumbangan" class="block text-sm font-semibold text-slate-700 mb-1">
+                            Jumlah Sumbangan (RM) <span class="text-red-500">*</span>
+                        </label>
+                        <input type="number" id="jumlahSumbangan" min="1" step="0.01" required placeholder="Contoh: 50.00"
+                            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+                    </div>
+                </div>
+
+                <!-- Sumbangan Makanan Section -->
+                <div id="makananSection" class="hidden space-y-3 bg-amber-50/60 border border-amber-100 p-4 rounded-xl">
+                    <div>
+                        <label for="bilanganPax" class="block text-sm font-semibold text-slate-700 mb-1">
+                            Bilangan Pax <span class="text-red-500">*</span>
+                        </label>
+                        <input type="number" id="bilanganPax" min="1" step="1" placeholder="Contoh: 30"
+                            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+                    </div>
+
+                    <div>
+                        <label for="jenisMakanan" class="block text-sm font-semibold text-slate-700 mb-1">
+                            Jenis Makanan / Jamuan <span class="text-red-500">*</span>
+                        </label>
+                        <input type="text" id="jenisMakanan" placeholder="Contoh: Nasi bungkus, kuih-muih, air kotak"
+                            class="w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit"
+                class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3 px-6 rounded-xl shadow-md hover:shadow-lg transition cursor-pointer text-sm">
+                Hantar Pendaftaran ke WhatsApp
+            </button>
+        </form>
+    </div>
+
+    <script>
+        function toggleSumbanganType() {
+            const isKewangan = document.getElementById('sumbanganKewangan').checked;
+            const kewanganSection = document.getElementById('kewanganSection');
+            const makananSection = document.getElementById('makananSection');
+            const jumlahInput = document.getElementById('jumlahSumbangan');
+            const paxInput = document.getElementById('bilanganPax');
+            const makananInput = document.getElementById('jenisMakanan');
+
+            if (isKewangan) {
+                kewanganSection.classList.remove('hidden');
+                makananSection.classList.add('hidden');
+                jumlahInput.required = true;
+                paxInput.required = false;
+                makananInput.required = false;
+            } else {
+                kewanganSection.classList.add('hidden');
+                makananSection.classList.remove('hidden');
+                jumlahInput.required = false;
+                paxInput.required = true;
+                makananInput.required = true;
+            }
+        }
+
+        function submitToWhatsApp(event) {
+            event.preventDefault();
+
+            const namaPemohon = document.getElementById('namaPemohon').value.trim();
+            const noTelefon = document.getElementById('noTelefon').value.trim();
+            const jenisSumbangan = document.querySelector('input[name="jenisSumbangan"]:checked').value;
+
+            const senaraiArwah = [];
+            for (let i = 1; i <= 10; i++) {
+                const val = document.getElementById(`arwah${i}`).value.trim();
+                if (val) {
+                    senaraiArwah.push(`${i}. ${val}`);
+                }
+            }
+
+            let butiranSumbangan = '';
+            if (jenisSumbangan === 'Kewangan') {
+                const jumlah = parseFloat(document.getElementById('jumlahSumbangan').value).toFixed(2);
+                butiranSumbangan = `Jenis Sumbangan: Kewangan\nJumlah Sumbangan: RM ${jumlah}`;
+            } else {
+                const pax = document.getElementById('bilanganPax').value.trim();
+                const makanan = document.getElementById('jenisMakanan').value.trim();
+                butiranSumbangan = `Jenis Sumbangan: Makanan\nBilangan Pax: ${pax} pax\nJenis Makanan: ${makanan}`;
+            }
+
+            const mesej = [
+                `*PENDAFTARAN TAHLIL - SURAU TAMAN PANDAN MEWAH*`,
+                ``,
+                `Hajat Daripada: ${namaPemohon}`,
+                `No. Telefon: ${noTelefon}`,
+                ``,
+                `*Senarai Nama Arwah:*`,
+                ...senaraiArwah,
+                ``,
+                butiranSumbangan
+            ].join('\n');
+
+            // Gantikan 60123456789 dengan nombor WhatsApp urusetia surau (format kod negara tanpa '+')
+            const noWhatsAppSurau = '60123456789';
+            const url = `https://wa.me/${noWhatsAppSurau}?text=${encodeURIComponent(mesej)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // Set initial required state on page load
+        toggleSumbanganType();
+    </script>
+</body>
+</html>
