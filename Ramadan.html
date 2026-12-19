@@ -3,83 +3,468 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Surau Taman Pandan Mewah - Portal Utama</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Ihya' Ramadhan 1448H / 2027M - Surau Taman Pandan Mewah</title>
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        :root {
+            --primary: #0b5d44;
+            --primary-dark: #073f2e;
+            --gold: #c9a227;
+            --bg: #f4f7f5;
+            --text: #1f2937;
+            --card: #ffffff;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border-top: 6px solid var(--gold);
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        header h3 {
+            color: #fce28b;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        header h1 {
+            font-size: 1.9rem;
+            margin-bottom: 8px;
+        }
+        header p {
+            font-size: 1.05rem;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 30px;
+        }
+        section {
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 6px;
+            margin-bottom: 15px;
+            font-size: 1.35rem;
+        }
+        .bank-box {
+            background: #fff9e6;
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .bank-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+        }
+        .acc-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #111827;
+            letter-spacing: 2px;
+            margin: 10px 0;
+        }
+        .copy-btn {
+            background: #f59e0b;
+            color: #111827;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+        .copy-btn:hover {
+            background: #d97706;
+            color: white;
+        }
+        .whatsapp-note {
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+        .whatsapp-note a {
+            color: var(--primary);
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+            list-style: none;
+        }
+        .activities-grid li {
+            background: #f0f6f3;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            font-weight: 500;
+        }
+        .highlights {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .badge {
+            background: var(--primary);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .cta-container {
+            text-align: center;
+            margin: 35px 0 10px;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 15px 35px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(11, 93, 68, 0.3);
+            transition: background 0.2s, transform 0.2s;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        footer {
+            text-align: center;
+            padding: 18px;
+            background: #e9efec;
+            font-size: 0.85rem;
+            color: #4b5563;
+        }
     </style>
 </head>
-<body class="bg-emerald-50 text-slate-800 min-h-screen flex items-center justify-center p-3 sm:p-5">
+<body>
 
-    <main class="w-full max-w-2xl bg-white rounded-2xl shadow-lg overflow-hidden border border-emerald-100">
+<div class="container">
+    <header>
+        <h3>RAMADAN KAREEM MUBARAK</h3>
+        <h1>BORANG IHYA’ RAMADHAN</h1>
+        <p>1448H / 2027M • Surau Taman Pandan Mewah, Ampang, Selangor</p>
+    </header>
 
-        <!-- Compact Header / Logo Section -->
-        <header class="bg-gradient-to-r from-emerald-700 to-teal-800 text-white px-5 py-5 sm:px-8 sm:py-6 text-center">
-            <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-3 bg-white rounded-full flex items-center justify-center p-2 shadow-md overflow-hidden">
-                <!-- Pastikan fail logo anda dinamakan 'logo.png' di dalam folder/repositori yang sama -->
-                <img src="logo.png" alt="Logo Surau Taman Pandan Mewah" class="w-full h-full object-contain">
-            </div>
-            <h1 class="text-xl sm:text-2xl font-bold tracking-tight leading-snug">Surau Taman Pandan Mewah</h1>
-            <p class="text-emerald-200 text-xs sm:text-sm font-medium mt-0.5">Ampang, Selangor</p>
-        </header>
+    <div class="content">
+        <section>
+            <h2>Mukadimah</h2>
+            <p>Pengurusan Surau Taman Pandan Mewah mengambil pendekatan memberi peluang dan ruang sepenuhnya kepada Jemaah untuk turut serta dalam program-program pengimarahan Ramadhan yang mulia ini.</p>
+        </section>
 
-        <!-- Main Body -->
-        <div class="p-4 sm:p-6 space-y-4 sm:space-y-5">
-
-            <div class="text-center max-w-xl mx-auto">
-                <h2 class="text-base sm:text-lg font-bold text-slate-800">Portal Pendaftaran &amp; Sumbangan</h2>
-                <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">
-                    Pilih borang di bawah untuk pendaftaran tahlil arwah atau penajaan program Ihya' Ramadhan 1448H / 2027M.
+        <section>
+            <h2>Maklumat Sumbangan (Cek / Bank-In Online)</h2>
+            <div class="bank-box">
+                <p>Sumbangan boleh dibuat melalui akaun rasmi:</p>
+                <p class="bank-name">MAYBANK • SURAU TAMAN PANDAN MEWAH</p>
+                <div class="acc-number" id="accNum">5622 4551 4498</div>
+                <button class="copy-btn" onclick="copyAccount()">Salin No. Akaun</button>
+                <p><strong>Rujukan:</strong> Ramadan 2027</p>
+                <p class="whatsapp-note">
+                    Sila WhatsApp slip deposit ke:<br>
+                    <a href="https://wa.me/60126560299" target="_blank">012-656 0299 (Tn Hj Wan Mahadi)</a><br>
+                    untuk pengesahan dan rekod. Terima kasih.
                 </p>
             </div>
+        </section>
 
-            <!-- Horizontal Navigation Buttons (Tahlil.html & Ramadan.html) -->
-            <nav aria-label="Pautan Borang" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <a href="Tahlil.html"
-                   class="group flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-xl shadow-sm transition duration-150 text-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 text-emerald-200 group-hover:text-white transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    <span class="text-sm">Pendaftaran Tahlil</span>
-                </a>
+        <section>
+            <h2>Aktiviti Sepanjang Ramadhan 1448H / 2027M</h2>
+            <ul class="activities-grid">
+                <li>Iftar Jamae</li>
+                <li>Solat Tarawih 8 Rakaat</li>
+                <li>Tahlil Arwah</li>
+                <li>Moreh</li>
+                <li>Tadarus Al-Quran</li>
+                <li>Kuliah Subuh (Pagi Ahad & Cuti Umum)</li>
+                <li>Tazkirah Ramadhan</li>
+                <li>Qiamullail & Bersahur Jamaei (Ahad Pagi, Cuti Umum & 10 Malam Akhir)</li>
+                <li>Khatam Al-Quran</li>
+            </ul>
+            <div class="highlights">
+                <span class="badge">Mendirikan Qiamullail</span>
+                <span class="badge">Sahur & Iftar</span>
+                <span class="badge">Solat Berjemaah</span>
+                <span class="badge">Tadarus Al-Quran</span>
+                <span class="badge">Bersedekah</span>
+            </div>
+        </section>
 
-                <a href="Ramadan.html"
-                   class="group flex items-center justify-center gap-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold py-3 px-4 rounded-xl shadow-sm transition duration-150 text-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span class="text-sm">Borang Ihya' Ramadhan</span>
-                </a>
-            </nav>
-
-            <!-- Bank Account Quick Info -->
-            <section class="bg-blue-50 border-l-4 border-blue-500 px-4 py-3 rounded-r-lg text-blue-950 text-xs sm:text-sm">
-                <p class="font-semibold mb-0.5">Maklumat Akaun Rasmi Surau:</p>
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5">
-                    <span>Bank: <strong class="font-bold">Maybank</strong> — <strong class="font-bold">Surau Taman Pandan Mewah</strong></span>
-                    <span class="font-bold text-sm sm:text-base tracking-wide text-blue-900">5622 4551 4498</span>
-                </div>
-            </section>
-
-            <!-- WhatsApp Contact Button -->
-            <footer class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-left">
-                <p class="text-xs text-slate-500">Pertanyaan atau pengesahan resit sumbangan:</p>
-                <a href="https://wa.me/60126560299?text=Assalamualaikum%20Tn%20Hj%20Wan%20Mahadi%2C%20saya%20ingin%20bertanya%20berkenaan%20urusan%20Surau%20Taman%20Pandan%20Mewah."
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   class="inline-flex items-center justify-center gap-2 w-full sm:w-auto shrink-0 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold py-2.5 px-5 rounded-xl shadow-sm transition duration-150 text-xs sm:text-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.93 11.93 0 0 0 5.84 1.49h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-1.25-6.21-3.52-8.41zm-8.46 18.37h-.01a9.92 9.92 0 0 1-5.06-1.39l-.36-.21-3.69.97.99-3.6-.24-.37a9.9 9.9 0 0 1-1.52-5.28c0-5.47 4.45-9.92 9.93-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.91 9.92zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
-                    </svg>
-                    <span>Hubungi via WhatsApp</span>
-                </a>
-            </footer>
-
+        <div class="cta-container">
+            <a href="borang.html" class="btn-primary">Teruskan ke Borang Penajaan →</a>
         </div>
+    </div>
 
-    </main>
+    <footer>
+        © 2027 Surau Taman Pandan Mewah, Ampang, Selangor
+    </footer>
+</div>
+
+<script>
+    function copyAccount() {
+        const acc = "562245514498";
+        navigator.clipboard.writeText(acc).then(() => {
+            const btn = document.querySelector('.copy-btn');
+            btn.textContent = "Disalin!";
+            setTimeout(() => { btn.textContent = "Salin No. Akaun"; }, 2000);
+        });
+    }
+</script>
 
 </body>
 </html>
+```[cite: 1]
+
+---
+
+### File 2: `borang.html` (Page 2 / Sponsorship Form)
+
+```html
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borang Penajaan Ramadhan 1448H / 2027M</title>
+    <style>
+        :root {
+            --primary: #0b5d44;
+            --primary-dark: #073f2e;
+            --gold: #c9a227;
+            --bg: #f4f7f5;
+            --text: #1f2937;
+            --card: #ffffff;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border-top: 6px solid var(--gold);
+        }
+        .top-bar {
+            padding: 15px 25px;
+            background: #e9efec;
+            border-bottom: 1px solid #d1dbd6;
+        }
+        .back-btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary-dark);
+            border: 1px solid var(--primary);
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .back-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        header {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+        }
+        header h1 {
+            font-size: 1.6rem;
+        }
+        form {
+            padding: 25px 30px;
+        }
+        .section-card {
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            background: #fafafa;
+        }
+        .section-card h2 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 5px;
+        }
+        .desc {
+            font-size: 0.93rem;
+            color: #374151;
+            margin-bottom: 12px;
+        }
+        .rate-badge {
+            display: inline-block;
+            background: #fff3cd;
+            border: 1px solid var(--gold);
+            color: #664d03;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            margin-bottom: 12px;
+        }
+        .note {
+            font-size: 0.85rem;
+            font-style: italic;
+            color: #6b7280;
+            margin-top: 8px;
+        }
+        .pledge {
+            font-size: 0.92rem;
+            font-weight: 500;
+            margin: 12px 0;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group.full {
+            grid-column: span 2;
+        }
+        label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #374151;
+        }
+        input {
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: white;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(11, 93, 68, 0.15);
+        }
+        .total-box {
+            background: #e6f4ee;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .total-box span {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-submit {
+            flex: 1;
+            background: #25d366;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-submit:hover {
+            background: #1ebe5d;
+        }
+        .btn-print {
+            background: #4b5563;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .btn-print:hover {
+            background: #374151;
+        }
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full {
+                grid-column: span 1;
+            }
+        }
+        @media print {
+            .top-bar, .actions { display: none; }
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; border-top: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <a href="index.html" class="back-btn">← Kembali ke Halaman Utama</a>
+    </div>
+
+    <header>
+        <h1>Borang Penajaan Ihya' Ramadhan 1448H / 2027M</h1>
+        <p>Surau Taman Pandan Mewah, Ampang, Selangor</p>
+    </header>
+
+    <form id="ramadhanForm">
+        <!-- 1. IFTAR -->
+        <div class="section-card">
+            <h2>1. Penajaan Berbuka Puasa / Iftar</h2>
+            <p class="desc">Untuk mengurus, membekal dan menyediakan juadah berbuka puasa (Iftar Jamae) termasuk minuman sejuk seramai +/- 80 orang dianggarkan RM1,
