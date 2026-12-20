@@ -3,381 +3,649 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ihya' Ramadhan 1448H / 2027M - Surau Taman Pandan Mewah</title>
+    <title>Borang Ihya' Ramadhan 1448H / 2027M - Surau Taman Pandan Mewah</title>
     <style>
         :root {
-            --primary: #0b5d44;
-            --primary-dark: #073f2e;
-            --gold: #c9a227;
-            --bg: #f4f7f5;
-            --text: #1f2937;
-            --card: #ffffff;
+            --bg: #f6f7f9;
+            --surface: #ffffff;
+            --surface-soft: #f9fafb;
+            --ink: #111827;
+            --muted: #4b5563;
+            --line: #e5e7eb;
+            --accent: #0f5132;
+            --accent-dark: #0a3622;
+            --accent-soft: #eef6f1;
+            --gold-soft: #fdf8e7;
+            --gold-line: #e6c86e;
+            --wa: #16a34a;
+            --wa-dark: #15803d;
+            --radius: 12px;
         }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
         html {
             scroll-behavior: smooth;
         }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+
         body {
-            background-color: var(--bg);
-            color: var(--text);
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
             line-height: 1.6;
-            padding: 20px;
+            -webkit-font-smoothing: antialiased;
         }
-        .container {
-            max-width: 820px;
-            margin: 0 auto;
-            background: var(--card);
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            overflow: hidden;
-            border-top: 6px solid var(--gold);
-        }
-        /* Top Navigation Bar */
-        .top-bar {
-            padding: 12px 25px;
-            background: #e9efec;
-            border-bottom: 1px solid #d1dbd6;
+
+        .topbar {
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .topbar-inner {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 12px 20px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .back-btn {
-            display: inline-block;
-            background: white;
-            color: var(--primary-dark);
-            border: 1px solid var(--primary);
-            padding: 7px 14px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-        }
-        .back-btn:hover {
-            background: var(--primary);
-            color: white;
-        }
-        .jump-btn {
-            display: inline-block;
-            background: var(--primary);
-            color: white;
-            padding: 7px 14px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: background 0.2s;
-        }
-        .jump-btn:hover {
-            background: var(--primary-dark);
-        }
-        header {
-            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            text-align: center;
-            padding: 40px 20px;
-        }
-        header h3 {
-            color: #fce28b;
-            font-weight: 500;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-        }
-        header h1 {
-            font-size: 1.9rem;
-            margin-bottom: 8px;
-        }
-        header p {
-            font-size: 1.05rem;
-            opacity: 0.9;
-        }
-        .content {
-            padding: 30px;
-        }
-        section {
-            margin-bottom: 35px;
-        }
-        h2 {
-            color: var(--primary);
-            border-bottom: 2px solid var(--gold);
-            padding-bottom: 6px;
-            margin-bottom: 15px;
-            font-size: 1.35rem;
-        }
-        .bank-box {
-            background: #fff9e6;
-            border: 2px solid var(--gold);
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-            margin-top: 15px;
-        }
-        .bank-name {
-            font-weight: bold;
-            font-size: 1.1rem;
-            color: var(--primary-dark);
-        }
-        .acc-number {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: #111827;
-            letter-spacing: 2px;
-            margin: 10px 0;
-        }
-        .copy-btn {
-            background: #f59e0b;
-            color: #111827;
-            border: none;
-            padding: 6px 14px;
-            border-radius: 6px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 0.85rem;
-            margin-bottom: 12px;
-        }
-        .copy-btn:hover {
-            background: #d97706;
-            color: white;
-        }
-        .whatsapp-note {
-            margin-top: 10px;
-            font-size: 0.95rem;
-        }
-        .whatsapp-note a {
-            color: var(--primary);
-            font-weight: bold;
-            text-decoration: none;
-        }
-        .activities-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            justify-content: space-between;
             gap: 12px;
-            list-style: none;
+            flex-wrap: wrap;
         }
-        .activities-grid li {
-            background: #f0f6f3;
-            padding: 12px 15px;
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
             border-radius: 8px;
-            border-left: 4px solid var(--primary);
-            font-weight: 500;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: background 0.15s ease, border-color 0.15s ease;
         }
-        .highlights {
+
+        .btn-back:hover {
+            background: var(--surface-soft);
+            border-color: #cbd5e1;
+        }
+
+        .nav-links {
             display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: center;
-            margin-top: 15px;
-        }
-        .badge {
-            background: var(--primary);
-            color: white;
-            padding: 6px 14px;
-            border-radius: 20px;
+            align-items: center;
+            gap: 16px;
             font-size: 0.9rem;
         }
-        /* Divider before form */
-        .form-divider {
-            border: 0;
-            height: 2px;
-            background: linear-gradient(to right, transparent, var(--gold), transparent);
-            margin: 40px 0 30px;
-        }
-        /* Form Section */
-        .section-card {
-            border: 1px solid #d1d5db;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 25px;
-            background: #fafafa;
-        }
-        .section-card h3 {
-            color: var(--primary);
-            font-size: 1.15rem;
-            margin-bottom: 10px;
-            border-bottom: 2px solid var(--gold);
-            padding-bottom: 5px;
-        }
-        .desc {
-            font-size: 0.93rem;
-            color: #374151;
-            margin-bottom: 12px;
-        }
-        .rate-badge {
-            display: inline-block;
-            background: #fff3cd;
-            border: 1px solid var(--gold);
-            color: #664d03;
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.92rem;
-            margin-bottom: 12px;
-        }
-        .note {
-            font-size: 0.85rem;
-            font-style: italic;
-            color: #6b7280;
-            margin-top: 8px;
-        }
-        .pledge {
-            font-size: 0.92rem;
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
             font-weight: 500;
-            margin: 12px 0;
         }
-        .form-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
+
+        .nav-links a:hover {
+            color: var(--accent);
         }
-        .form-group {
-            display: flex;
-            flex-direction: column;
+
+        .page {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 28px 20px 64px;
         }
-        label {
-            font-size: 0.88rem;
-            font-weight: 600;
-            margin-bottom: 4px;
-            color: #374151;
-        }
-        input {
-            padding: 9px 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 0.95rem;
-            background: white;
-        }
-        input:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 2px rgba(11, 93, 68, 0.15);
-        }
-        .total-box {
-            background: #e6f4ee;
-            border: 2px solid var(--primary);
-            border-radius: 10px;
-            padding: 18px;
-            text-align: center;
+
+        .hero {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 28px;
             margin-bottom: 20px;
         }
-        .total-box span {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-dark);
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
         }
+
+        .hero h1 {
+            margin: 0 0 6px;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            line-height: 1.25;
+        }
+
+        .hero p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            margin: 0 0 12px;
+            font-size: 1.2rem;
+            color: var(--ink);
+        }
+
+        .card p {
+            margin: 0 0 12px;
+            color: var(--muted);
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .bank-panel {
+            background: var(--gold-soft);
+            border: 1px solid var(--gold-line);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-top: 12px;
+        }
+
+        .bank-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .bank-acc {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: var(--ink);
+            margin: 4px 0;
+        }
+
+        .btn-copy {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--gold-line);
+            background: var(--surface);
+            color: var(--ink);
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .btn-copy:hover {
+            background: #fffdf5;
+        }
+
+        .activity-list {
+            list-style: none;
+            padding: 0;
+            margin: 12px 0 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 10px;
+        }
+
+        .activity-list li {
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: var(--surface-soft);
+            border: 1px solid var(--line);
+            font-size: 0.94rem;
+            color: var(--ink);
+        }
+
+        .form-section-title {
+            margin: 28px 0 14px;
+            font-size: 1.35rem;
+            color: var(--ink);
+        }
+
+        .lot-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 22px 24px;
+            margin-bottom: 16px;
+        }
+
+        .lot-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .lot-header h3 {
+            margin: 0;
+            font-size: 1.08rem;
+            color: var(--ink);
+            flex: 1 1 360px;
+            min-width: 0;
+        }
+
+        .rate-pill {
+            white-space: nowrap;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--accent-dark);
+            background: var(--accent-soft);
+            border: 1px solid #cce3d6;
+            padding: 5px 10px;
+            border-radius: 999px;
+        }
+
+        .lot-desc {
+            font-size: 0.93rem;
+            color: var(--muted);
+            margin: 0 0 14px;
+        }
+
+        .grid-fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .field label {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .field input {
+            width: 100%;
+            min-width: 0;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 0.95rem;
+        }
+
+        .field input:focus {
+            outline: 2px solid rgba(15, 81, 50, 0.2);
+            border-color: var(--accent);
+        }
+
+        .note {
+            margin: 10px 0 0;
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        .summary-card {
+            background: var(--accent-soft);
+            border: 1px solid #cce3d6;
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .summary-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--accent-dark);
+        }
+
+        .summary-total {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--accent-dark);
+        }
+
         .actions {
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
         }
-        .btn-submit {
-            flex: 1;
-            background: #25d366;
-            color: white;
+
+        .btn-wa {
+            flex: 1 1 260px;
+            padding: 13px 18px;
             border: none;
-            padding: 14px 20px;
-            font-size: 1.05rem;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .btn-submit:hover {
-            background: #1ebe5d;
-        }
-        .btn-print {
-            background: #4b5563;
-            color: white;
-            border: none;
-            padding: 14px 20px;
+            border-radius: 10px;
+            background: var(--wa);
+            color: #ffffff;
             font-size: 1rem;
-            font-weight: 600;
-            border-radius: 8px;
+            font-weight: 700;
             cursor: pointer;
         }
-        .btn-print:hover {
-            background: #374151;
+
+        .btn-wa:hover {
+            background: var(--wa-dark);
         }
+
+        .btn-secondary {
+            padding: 13px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface-soft);
+        }
+
         footer {
             text-align: center;
-            padding: 18px;
-            background: #e9efec;
-            font-size: 0.85rem;
-            color: #4b5563;
+            color: var(--muted);
+            font-size: 0.86rem;
+            padding: 24px 0 12px;
         }
-        @media (max-width: 600px) {
-            .form-grid {
+
+        @media (max-width: 640px) {
+            .card, .hero, .lot-card {
+                padding: 18px;
+            }
+            .grid-fields {
                 grid-template-columns: 1fr;
             }
+            .rate-pill {
+                white-space: normal;
+            }
         }
+
         @media print {
-            .top-bar, .actions { display: none; }
-            body { background: white; padding: 0; }
-            .container { box-shadow: none; border-top: none; }
+            .topbar, .actions, .btn-copy {
+                display: none;
+            }
+            body {
+                background: #ffffff;
+            }
+            .card, .hero, .lot-card, .summary-card {
+                box-shadow: none;
+                break-inside: avoid;
+            }
         }
     </style>
 </head>
 <body id="top">
-
-        <!-- Header / Custom Logo Section -->
-        <div class="bg-gradient-to-r from-emerald-700 to-teal-800 text-white p-6 text-center relative">
-            <!-- Back Button (Top Left) -->
-            <div class="flex justify-start mb-2">
-                <a href="index.html"
-                   class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                    </svg>
-                    <span>Kembali ke Halaman Utama</span>
-                </a>
+    <nav class="topbar" aria-label="Navigasi utama">
+        <div class="topbar-inner">
+            <!-- Update href if your portal main page is at a different path -->
+            <a class="btn-back" href="./index.html">← Kembali ke Halaman Utama</a>
+            <div class="nav-links">
+                <a href="#maklumat">Maklumat</a>
+                <a href="#aktiviti">Aktiviti</a>
+                <a href="#borang">Borang Penajaan</a>
             </div>
+        </div>
+    </nav>
 
-    <header>
-        <h3>RAMADAN KAREEM MUBARAK</h3>
-        <h1>BORANG IHYA’ RAMADHAN</h1>
-        <p>1448H / 2027M • Surau Taman Pandan Mewah, Ampang, Selangor</p>
-    </header>
+    <main class="page">
+        <header class="hero">
+            <span class="eyebrow">1448H / 2027M • Surau Taman Pandan Mewah</span>
+            <h1>Borang Ihya' Ramadhan</h1>
+            <p>Ampang, Selangor — Maklumat sumbangan, aktiviti sepanjang Ramadhan, dan borang penajaan lot.</p>
+        </header>
 
-    <div class="content">
-        <!-- MUKADIMAH -->
-        <section>
-            <h2>Mukadimah</h2>
+        <section id="maklumat" class="card">
+            <h2>Mukadimah & Maklumat Sumbangan</h2>
             <p>Pengurusan Surau Taman Pandan Mewah mengambil pendekatan memberi peluang dan ruang sepenuhnya kepada Jemaah untuk turut serta dalam program-program pengimarahan Ramadhan yang mulia ini.</p>
-        </section>
 
-        <!-- MAKLUMAT SUMBANGAN -->
-        <section>
-            <h2>Maklumat Sumbangan (Cek / Bank-In Online)</h2>
-            <div class="bank-box">
-                <p>Sumbangan boleh dibuat melalui akaun rasmi:</p>
-                <p class="bank-name">MAYBANK • SURAU TAMAN PANDAN MEWAH</p>
-                <div class="acc-number" id="accNum">5622 4551 4498</div>
-                <button type="button" class="copy-btn" onclick="copyAccount()">Salin No. Akaun</button>
-                <p><strong>Rujukan:</strong> Ramadan 2027</p>
-                <p class="whatsapp-note">
-                    Sila WhatsApp slip deposit ke:<br>
-                    <a href="https://wa.me/60126560299" target="_blank">012-656 0299 (Tn Hj Wan Mahadi)</a><br>
-                    untuk pengesahan dan rekod. Terima kasih.
-                </p>
+            <div class="bank-panel">
+                <div class="bank-row">
+                    <div>
+                        <div style="font-size:0.85rem;font-weight:700;color:#4b5563;">CEK / BANK-IN ONLINE • SURAU TAMAN PANDAN MEWAH</div>
+                        <div class="bank-acc" id="accDisplay">5622 4551 4498</div>
+                        <div style="font-size:0.9rem;color:#374151;">
+                            Rujukan: <strong>Ramadan 2027</strong> • WhatsApp slip deposit ke <strong>012-656 0299</strong> (Tn Hj Wan Mahadi)
+                        </div>
+                    </div>
+                    <button type="button" class="btn-copy" id="copyBtn" onclick="copyAcc()">Salin No. Akaun</button>
+                </div>
             </div>
         </section>
 
-        <!-- AKTIVITI -->
-        <section>
+        <section id="aktiviti" class="card">
             <h2>Aktiviti Sepanjang Ramadhan 1448H / 2027M</h2>
-            <ul class="activities-grid">
+            <ul class="activity-list">
                 <li>Iftar Jamae</li>
                 <li>Solat Tarawih 8 Rakaat</li>
                 <li>Tahlil Arwah</li>
                 <li>Moreh</li>
                 <li>Tadarus Al-Quran</li>
-                <li>Kuliah Subuh (Pagi
+                <li>Kuliah Subuh (Pagi Ahad & Cuti Umum)</li>
+                <li>Tazkirah Ramadhan</li>
+                <li>Qiamullail & Bersahur Jamaei (Ahad Pagi, Cuti Umum & 10 Malam Akhir)</li>
+                <li>Khatam Al-Quran</li>
+            </ul>
+        </section>
+
+        <h2 id="borang" class="form-section-title">Borang Penajaan Ihya' Ramadhan</h2>
+
+        <form id="ihyaForm" novalidate>
+            <article class="lot-card">
+                <div class="lot-header">
+                    <h3>1. Penajaan Berbuka Puasa / Iftar</h3>
+                    <span class="rate-pill">1 Lot = RM180.00 (10 Lot / RM1,800)</span>
+                </div>
+                <p class="lot-desc">Untuk mengurus, membekal dan menyediakan juadah berbuka puasa (Iftar Jamae) termasuk minuman sejuk seramai ±80 orang. Saya/kami seikhlas hati menaja sebanyak amaun yang dinyatakan:</p>
+                <div class="grid-fields">
+                    <div class="field">
+                        <label for="iftar_nama">Nama Penuh</label>
+                        <input id="iftar_nama" type="text" placeholder="Nama penuh">
+                    </div>
+                    <div class="field">
+                        <label for="iftar_tel">No. H/Phone</label>
+                        <input id="iftar_tel" type="tel" placeholder="012-3456789">
+                    </div>
+                    <div class="field">
+                        <label for="iftar_lot">Bil. Lot Ditaja</label>
+                        <input id="iftar_lot" type="number" min="0" value="0" oninput="syncFromLot('iftar', 180)">
+                    </div>
+                    <div class="field">
+                        <label for="iftar_rm">Jumlah (RM)</label>
+                        <input id="iftar_rm" type="number" min="0" step="0.01" value="0" oninput="calcGrandTotal()">
+                    </div>
+                </div>
+            </article>
+
+            <article class="lot-card">
+                <div class="lot-header">
+                    <h3>2. Penajaan Moreh</h3>
+                    <span class="rate-pill">1 Lot = RM75.00 (10 Lot / RM750)</span>
+                </div>
+                <p class="lot-desc">Saya/kami seikhlas hati menaja untuk Moreh sebanyak amaun yang dinyatakan:</p>
+                <div class="grid-fields">
+                    <div class="field">
+                        <label for="moreh_nama">Nama Penuh</label>
+                        <input id="moreh_nama" type="text" placeholder="Nama penuh">
+                    </div>
+                    <div class="field">
+                        <label for="moreh_tel">No. H/Phone</label>
+                        <input id="moreh_tel" type="tel" placeholder="012-3456789">
+                    </div>
+                    <div class="field">
+                        <label for="moreh_lot">Bil. Lot Ditaja</label>
+                        <input id="moreh_lot" type="number" min="0" value="0" oninput="syncFromLot('moreh', 75)">
+                    </div>
+                    <div class="field">
+                        <label for="moreh_rm">Jumlah (RM)</label>
+                        <input id="moreh_rm" type="number" min="0" step="0.01" value="0" oninput="calcGrandTotal()">
+                    </div>
+                </div>
+                <p class="note">*Nota: Tiada had minima untuk sumbangan.</p>
+            </article>
+
+            <article class="lot-card">
+                <div class="lot-header">
+                    <h3>3. Penajaan Sahur (10 Hari Terakhir)</h3>
+                    <span class="rate-pill">1 Lot = RM65.00 (10 Lot / RM650)</span>
+                </div>
+                <p class="lot-desc">Saya/kami seikhlas hati menaja untuk Sahur sebanyak amaun yang dinyatakan:</p>
+                <div class="grid-fields">
+                    <div class="field">
+                        <label for="sahur_nama">Nama Penuh</label>
+                        <input id="sahur_nama" type="text" placeholder="Nama penuh">
+                    </div>
+                    <div class="field">
+                        <label for="sahur_tel">No. H/Phone</label>
+                        <input id="sahur_tel" type="tel" placeholder="012-3456789">
+                    </div>
+                    <div class="field">
+                        <label for="sahur_lot">Bil. Lot Ditaja</label>
+                        <input id="sahur_lot" type="number" min="0" value="0" oninput="syncFromLot('sahur', 65)">
+                    </div>
+                    <div class="field">
+                        <label for="sahur_rm">Jumlah (RM)</label>
+                        <input id="sahur_rm" type="number" min="0" step="0.01" value="0" oninput="calcGrandTotal()">
+                    </div>
+                </div>
+                <p class="note">*Nota: Tiada had minima untuk sumbangan.</p>
+            </article>
+
+            <article class="lot-card">
+                <div class="lot-header">
+                    <h3>4. Penajaan Saguhati Tadarus, Imam & Bilal, Tazkirah, Skuad Ramadhan & Asnaf / Anak Yatim</h3>
+                    <span class="rate-pill">1 Lot = RM50.00 (20 Lot / RM1,000)</span>
+                </div>
+                <p class="lot-desc">Urusetia akan mengumpulkan setiap lot sehingga mencapai 20 lot (RM1,000.00) untuk kos penajaan program di atas:</p>
+                <div class="grid-fields">
+                    <div class="field">
+                        <label for="saguhati_nama">Nama Penuh</label>
+                        <input id="saguhati_nama" type="text" placeholder="Nama penuh">
+                    </div>
+                    <div class="field">
+                        <label for="saguhati_tel">No. H/Phone</label>
+                        <input id="saguhati_tel" type="tel" placeholder="012-3456789">
+                    </div>
+                    <div class="field">
+                        <label for="saguhati_lot">Bil. Lot Ditaja</label>
+                        <input id="saguhati_lot" type="number" min="0" value="0" oninput="syncFromLot('saguhati', 50)">
+                    </div>
+                    <div class="field">
+                        <label for="saguhati_rm">Jumlah (RM)</label>
+                        <input id="saguhati_rm" type="number" min="0" step="0.01" value="0" oninput="calcGrandTotal()">
+                    </div>
+                </div>
+            </article>
+
+            <div class="summary-card">
+                <div class="summary-label">Jumlah Keseluruhan Penajaan</div>
+                <div class="summary-total" id="grandTotal">RM 0.00</div>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="btn-wa" onclick="submitWhatsApp()">Hantar Borang via WhatsApp (012-6560299)</button>
+                <button type="button" class="btn-secondary" onclick="window.print()">Cetak / Simpan PDF</button>
+                <button type="button" class="btn-secondary" onclick="resetForm()">Kosongkan</button>
+            </div>
+        </form>
+
+        <footer>
+            Surau Taman Pandan Mewah, Ampang, Selangor • Ihya' Ramadhan 1448H / 2027M
+        </footer>
+    </main>
+
+    <script>
+        const SECTIONS = [
+            { id: "iftar", title: "1. Berbuka Puasa / Iftar" },
+            { id: "moreh", title: "2. Moreh" },
+            { id: "sahur", title: "3. Sahur" },
+            { id: "saguhati", title: "4. Saguhati & Asnaf / Anak Yatim" }
+        ];
+
+        function syncFromLot(id, rate) {
+            const lots = Math.max(0, Number(document.getElementById(id + "_lot").value) || 0);
+            document.getElementById(id + "_rm").value = (lots * rate).toFixed(2);
+            calcGrandTotal();
+        }
+
+        function calcGrandTotal() {
+            const total = SECTIONS.reduce((sum, s) => {
+                return sum + (Math.max(0, Number(document.getElementById(s.id + "_rm").value) || 0));
+            }, 0);
+            document.getElementById("grandTotal").textContent = "RM " + total.toFixed(2);
+        }
+
+        function copyAcc() {
+            const btn = document.getElementById("copyBtn");
+            navigator.clipboard?.writeText("562245514498").then(() => {
+                btn.textContent = "Disalin";
+                setTimeout(() => { btn.textContent = "Salin No. Akaun"; }, 1800);
+            });
+        }
+
+        function resetForm() {
+            document.getElementById("ihyaForm").reset();
+            calcGrandTotal();
+        }
+
+        function submitWhatsApp() {
+            let lines = [
+                "*BORANG IHYA' RAMADHAN 1448H/2027M*",
+                "Surau Taman Pandan Mewah",
+                ""
+            ];
+            let hasEntry = false;
+
+            SECTIONS.forEach(s => {
+                const nama = document.getElementById(s.id + "_nama").value.trim();
+                const tel = document.getElementById(s.id + "_tel").value.trim();
+                const lot = Math.max(0, Number(document.getElementById(s.id + "_lot").value) || 0);
+                const rm = Math.max(0, Number(document.getElementById(s.id + "_rm").value) || 0);
+
+                if (nama || tel || lot > 0 || rm > 0) {
+                    hasEntry = true;
+                    lines.push("*" + s.title + "*");
+                    if (nama) lines.push("Nama: " + nama);
+                    if (tel) lines.push("Tel: " + tel);
+                    lines.push("Lot: " + lot + " | Amaun: RM " + rm.toFixed(2));
+                    lines.push("");
+                }
+            });
+
+            if (!hasEntry) {
+                alert("Sila isi sekurang-kurangnya satu bahagian penajaan sebelum menghantar.");
+                return;
+            }
+
+            lines.push("*JUMLAH KESELURUHAN:* " + document.getElementById("grandTotal").textContent);
+            lines.push("Rujukan: Ramadan 2027 (Sila lampirkan slip deposit)");
+
+            const url = "https://wa.me/60126560299?text=" + encodeURIComponent(lines.join("\n"));
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+    </script>
+</body>
+</html>
