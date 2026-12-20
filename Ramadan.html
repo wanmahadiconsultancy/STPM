@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
     <title>Borang Ihya' Ramadhan 1448H / 2027M - Surau Taman Pandan Mewah</title>
     <style>
         :root {
@@ -439,14 +440,14 @@
         <section id="aktiviti" class="card">
             <h2>Aktiviti Sepanjang Ramadhan 1448H / 2027M</h2>
             <ul class="activity-list">
-                <li>Iftar Jamae</li>
+                <li>Iftar Jamaie</li>
                 <li>Solat Tarawih 8 Rakaat</li>
                 <li>Tahlil Arwah</li>
                 <li>Moreh</li>
                 <li>Tadarus Al-Quran</li>
                 <li>Kuliah Subuh (Pagi Ahad & Cuti Umum)</li>
                 <li>Tazkirah Ramadhan</li>
-                <li>Qiamullail & Bersahur Jamaei (Ahad Pagi, Cuti Umum & 10 Malam Akhir)</li>
+                <li>Qiamullail & Bersahur Jamaie (Ahad Pagi, Cuti Umum & 10 Malam Akhir)</li>
                 <li>Khatam Al-Quran</li>
             </ul>
         </section>
@@ -462,20 +463,20 @@
                 <p class="lot-desc">Untuk mengurus, membekal dan menyediakan juadah berbuka puasa (Iftar Jamae) termasuk minuman sejuk seramai ±80 orang. Saya/kami seikhlas hati menaja sebanyak amaun yang dinyatakan:</p>
                 <div class="grid-fields">
                     <div class="field">
-                        <label for="iftar_nama">Nama Penuh</label>
+                        <label for="iftar_nama">Nama Penuh <span style="color:#dc2626">*</span></label>
                         <input id="iftar_nama" type="text" placeholder="Nama penuh">
                     </div>
                     <div class="field">
-                        <label for="iftar_tel">No. H/Phone</label>
+                        <label for="iftar_tel">No. H/Phone <span style="color:#dc2626">*</span></label>
                         <input id="iftar_tel" type="tel" placeholder="012-3456789">
                     </div>
                     <div class="field">
                         <label for="iftar_lot">Bil. Lot Ditaja</label>
-                        <input id="iftar_lot" type="number" min="0" value="0" oninput="syncFromLot('iftar', 180)">
+                        <input id="iftar_lot" type="number" min="0" step="1" value="0" oninput="syncFromLot('iftar', 180)">
                     </div>
                     <div class="field">
                         <label for="iftar_rm">Jumlah (RM)</label>
-                        <input id="iftar_rm" type="number" min="0" step="0.01" value="0" oninput="calcGrandTotal()">
+                        <input id="iftar_rm" type="number" min="0" step="0.01" value="0" oninput="syncFromRm('iftar', 180)">
                     </div>
                 </div>
             </article>
@@ -488,20 +489,20 @@
                 <p class="lot-desc">Saya/kami seikhlas hati menaja untuk Moreh sebanyak amaun yang dinyatakan:</p>
                 <div class="grid-fields">
                     <div class="field">
-                        <label for="moreh_nama">Nama Penuh</label>
+                        <label for="moreh_nama">Nama Penuh <span style="color:#dc2626">*</span></label>
                         <input id="moreh_nama" type="text" placeholder="Nama penuh">
                     </div>
                     <div class="field">
-                        <label for="moreh_tel">No. H/Phone</label>
+                        <label for="moreh_tel">No. H/Phone <span style="color:#dc2626">*</span></label>
                         <input id="moreh_tel" type="tel" placeholder="012-3456789">
                     </div>
                     <div class="field">
                         <label for="moreh_lot">Bil. Lot Ditaja</label>
-                        <input id="moreh_lot" type="number" min="0" value="0" oninput="syncFromLot('moreh', 75)">
+                        <input id="moreh_lot" type="number" min="0" step="1" value="0" oninput="syncFromLot('moreh', 75)">
                     </div>
                     <div class="field">
                         <label for="moreh_rm">Jumlah (RM)</label>
-                        <input id="moreh_rm" type="number" min="0" step="0.01" value="0" oninput="calcGrandTotal()">
+                        <input id="moreh_rm" type="number" min="0" step="0.01" value="0" oninput="syncFromRm('moreh', 75)">
                     </div>
                 </div>
                 <p class="note">*Nota: Tiada had minima untuk sumbangan.</p>
@@ -515,20 +516,20 @@
                 <p class="lot-desc">Saya/kami seikhlas hati menaja untuk Sahur sebanyak amaun yang dinyatakan:</p>
                 <div class="grid-fields">
                     <div class="field">
-                        <label for="sahur_nama">Nama Penuh</label>
+                        <label for="sahur_nama">Nama Penuh <span style="color:#dc2626">*</span></label>
                         <input id="sahur_nama" type="text" placeholder="Nama penuh">
                     </div>
                     <div class="field">
-                        <label for="sahur_tel">No. H/Phone</label>
+                        <label for="sahur_tel">No. H/Phone <span style="color:#dc2626">*</span></label>
                         <input id="sahur_tel" type="tel" placeholder="012-3456789">
                     </div>
                     <div class="field">
                         <label for="sahur_lot">Bil. Lot Ditaja</label>
-                        <input id="sahur_lot" type="number" min="0" value="0" oninput="syncFromLot('sahur', 65)">
+                        <input id="sahur_lot" type="number" min="0" step="1" value="0" oninput="syncFromLot('sahur', 65)">
                     </div>
                     <div class="field">
                         <label for="sahur_rm">Jumlah (RM)</label>
-                        <input id="sahur_rm" type="number" min="0" step="0.01" value="0" oninput="calcGrandTotal()">
+                        <input id="sahur_rm" type="number" min="0" step="0.01" value="0" oninput="syncFromRm('sahur', 65)">
                     </div>
                 </div>
                 <p class="note">*Nota: Tiada had minima untuk sumbangan.</p>
@@ -542,20 +543,20 @@
                 <p class="lot-desc">Urusetia akan mengumpulkan setiap lot sehingga mencapai 20 lot (RM1,000.00) untuk kos penajaan program di atas:</p>
                 <div class="grid-fields">
                     <div class="field">
-                        <label for="saguhati_nama">Nama Penuh</label>
+                        <label for="saguhati_nama">Nama Penuh <span style="color:#dc2626">*</span></label>
                         <input id="saguhati_nama" type="text" placeholder="Nama penuh">
                     </div>
                     <div class="field">
-                        <label for="saguhati_tel">No. H/Phone</label>
+                        <label for="saguhati_tel">No. H/Phone <span style="color:#dc2626">*</span></label>
                         <input id="saguhati_tel" type="tel" placeholder="012-3456789">
                     </div>
                     <div class="field">
                         <label for="saguhati_lot">Bil. Lot Ditaja</label>
-                        <input id="saguhati_lot" type="number" min="0" value="0" oninput="syncFromLot('saguhati', 50)">
+                        <input id="saguhati_lot" type="number" min="0" step="1" value="0" oninput="syncFromLot('saguhati', 50)">
                     </div>
                     <div class="field">
                         <label for="saguhati_rm">Jumlah (RM)</label>
-                        <input id="saguhati_rm" type="number" min="0" step="0.01" value="0" oninput="calcGrandTotal()">
+                        <input id="saguhati_rm" type="number" min="0" step="0.01" value="0" oninput="syncFromRm('saguhati', 50)">
                     </div>
                 </div>
             </article>
@@ -591,6 +592,15 @@
             calcGrandTotal();
         }
 
+        // Jumlah RM diisi sendiri: jika ia tepat gandaan harga lot, bilangan lot dikemas kini;
+        // jika tidak, ia dikira sebagai sumbangan bebas dan bilangan lot dikosongkan (0).
+        function syncFromRm(id, rate) {
+            const rm = Math.max(0, Number(document.getElementById(id + "_rm").value) || 0);
+            const lots = rm / rate;
+            document.getElementById(id + "_lot").value = Number.isInteger(lots) ? lots : 0;
+            calcGrandTotal();
+        }
+
         function calcGrandTotal() {
             const total = SECTIONS.reduce((sum, s) => {
                 return sum + (Math.max(0, Number(document.getElementById(s.id + "_rm").value) || 0));
@@ -600,10 +610,33 @@
 
         function copyAcc() {
             const btn = document.getElementById("copyBtn");
-            navigator.clipboard?.writeText("562245514498").then(() => {
-                btn.textContent = "Disalin";
-                setTimeout(() => { btn.textContent = "Salin No. Akaun"; }, 1800);
-            });
+            const acc = "562245514498";
+            const done = (ok) => {
+                btn.textContent = ok ? "Disalin" : "Tidak dapat salin: " + acc;
+                setTimeout(() => { btn.textContent = "Salin No. Akaun"; }, ok ? 1800 : 5000);
+            };
+            const fallback = () => {
+                // Untuk pelayar lama / pelayar dalam aplikasi (cth. WhatsApp) tanpa navigator.clipboard
+                try {
+                    const ta = document.createElement("textarea");
+                    ta.value = acc;
+                    ta.setAttribute("readonly", "");
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.select();
+                    const ok = document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    done(ok);
+                } catch (e) {
+                    done(false);
+                }
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(acc).then(() => done(true), fallback);
+            } else {
+                fallback();
+            }
         }
 
         function resetForm() {
@@ -618,22 +651,37 @@
                 ""
             ];
             let hasEntry = false;
+            let firstError = null;
 
             SECTIONS.forEach(s => {
-                const nama = document.getElementById(s.id + "_nama").value.trim();
-                const tel = document.getElementById(s.id + "_tel").value.trim();
+                const namaEl = document.getElementById(s.id + "_nama");
+                const telEl = document.getElementById(s.id + "_tel");
+                const rmEl = document.getElementById(s.id + "_rm");
+                const nama = namaEl.value.trim();
+                const tel = telEl.value.trim();
                 const lot = Math.max(0, Number(document.getElementById(s.id + "_lot").value) || 0);
-                const rm = Math.max(0, Number(document.getElementById(s.id + "_rm").value) || 0);
+                const rm = Math.max(0, Number(rmEl.value) || 0);
 
                 if (nama || tel || lot > 0 || rm > 0) {
+                    if (firstError) return;
+                    if (!nama) { firstError = { el: namaEl, msg: "Sila isi Nama Penuh untuk bahagian \"" + s.title + "\"." }; return; }
+                    if (!tel) { firstError = { el: telEl, msg: "Sila isi No. H/Phone untuk bahagian \"" + s.title + "\"." }; return; }
+                    if (rm <= 0) { firstError = { el: rmEl, msg: "Sila isi Bil. Lot atau Jumlah (RM) untuk bahagian \"" + s.title + "\"." }; return; }
+
                     hasEntry = true;
                     lines.push("*" + s.title + "*");
-                    if (nama) lines.push("Nama: " + nama);
-                    if (tel) lines.push("Tel: " + tel);
-                    lines.push("Lot: " + lot + " | Amaun: RM " + rm.toFixed(2));
+                    lines.push("Nama: " + nama);
+                    lines.push("Tel: " + tel);
+                    lines.push((lot > 0 ? "Lot: " + lot + " | " : "Sumbangan bebas | ") + "Amaun: RM " + rm.toFixed(2));
                     lines.push("");
                 }
             });
+
+            if (firstError) {
+                alert(firstError.msg);
+                firstError.el.focus();
+                return;
+            }
 
             if (!hasEntry) {
                 alert("Sila isi sekurang-kurangnya satu bahagian penajaan sebelum menghantar.");
