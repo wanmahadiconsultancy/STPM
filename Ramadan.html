@@ -13,6 +13,9 @@
             --text: #1f2937;
             --card: #ffffff;
         }
+        html {
+            scroll-behavior: smooth;
+        }
         * {
             box-sizing: border-box;
             margin: 0;
@@ -26,13 +29,57 @@
             padding: 20px;
         }
         .container {
-            max-width: 800px;
+            max-width: 820px;
             margin: 0 auto;
             background: var(--card);
             border-radius: 12px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             overflow: hidden;
             border-top: 6px solid var(--gold);
+        }
+        /* Top Navigation Bar */
+        .top-bar {
+            padding: 12px 25px;
+            background: #e9efec;
+            border-bottom: 1px solid #d1dbd6;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary-dark);
+            border: 1px solid var(--primary);
+            padding: 7px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .back-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+        .jump-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 7px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .jump-btn:hover {
+            background: var(--primary-dark);
         }
         header {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
@@ -58,7 +105,7 @@
             padding: 30px;
         }
         section {
-            margin-bottom: 30px;
+            margin-bottom: 35px;
         }
         h2 {
             color: var(--primary);
@@ -113,7 +160,7 @@
         }
         .activities-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 12px;
             list-style: none;
         }
@@ -138,187 +185,14 @@
             border-radius: 20px;
             font-size: 0.9rem;
         }
-        .cta-container {
-            text-align: center;
-            margin: 35px 0 10px;
+        /* Divider before form */
+        .form-divider {
+            border: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            margin: 40px 0 30px;
         }
-        .btn-primary {
-            display: inline-block;
-            background: var(--primary);
-            color: white;
-            text-decoration: none;
-            padding: 15px 35px;
-            font-size: 1.15rem;
-            font-weight: bold;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(11, 93, 68, 0.3);
-            transition: background 0.2s, transform 0.2s;
-        }
-        .btn-primary:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
-        }
-        footer {
-            text-align: center;
-            padding: 18px;
-            background: #e9efec;
-            font-size: 0.85rem;
-            color: #4b5563;
-        }
-    </style>
-</head>
-<body>
-
-<div class="container">
-    <header>
-        <h3>RAMADAN KAREEM MUBARAK</h3>
-        <h1>BORANG IHYA’ RAMADHAN</h1>
-        <p>1448H / 2027M • Surau Taman Pandan Mewah, Ampang, Selangor</p>
-    </header>
-
-    <div class="content">
-        <section>
-            <h2>Mukadimah</h2>
-            <p>Pengurusan Surau Taman Pandan Mewah mengambil pendekatan memberi peluang dan ruang sepenuhnya kepada Jemaah untuk turut serta dalam program-program pengimarahan Ramadhan yang mulia ini.</p>
-        </section>
-
-        <section>
-            <h2>Maklumat Sumbangan (Cek / Bank-In Online)</h2>
-            <div class="bank-box">
-                <p>Sumbangan boleh dibuat melalui akaun rasmi:</p>
-                <p class="bank-name">MAYBANK • SURAU TAMAN PANDAN MEWAH</p>
-                <div class="acc-number" id="accNum">5622 4551 4498</div>
-                <button class="copy-btn" onclick="copyAccount()">Salin No. Akaun</button>
-                <p><strong>Rujukan:</strong> Ramadan 2027</p>
-                <p class="whatsapp-note">
-                    Sila WhatsApp slip deposit ke:<br>
-                    <a href="https://wa.me/60126560299" target="_blank">012-656 0299 (Tn Hj Wan Mahadi)</a><br>
-                    untuk pengesahan dan rekod. Terima kasih.
-                </p>
-            </div>
-        </section>
-
-        <section>
-            <h2>Aktiviti Sepanjang Ramadhan 1448H / 2027M</h2>
-            <ul class="activities-grid">
-                <li>Iftar Jamae</li>
-                <li>Solat Tarawih 8 Rakaat</li>
-                <li>Tahlil Arwah</li>
-                <li>Moreh</li>
-                <li>Tadarus Al-Quran</li>
-                <li>Kuliah Subuh (Pagi Ahad & Cuti Umum)</li>
-                <li>Tazkirah Ramadhan</li>
-                <li>Qiamullail & Bersahur Jamaei (Ahad Pagi, Cuti Umum & 10 Malam Akhir)</li>
-                <li>Khatam Al-Quran</li>
-            </ul>
-            <div class="highlights">
-                <span class="badge">Mendirikan Qiamullail</span>
-                <span class="badge">Sahur & Iftar</span>
-                <span class="badge">Solat Berjemaah</span>
-                <span class="badge">Tadarus Al-Quran</span>
-                <span class="badge">Bersedekah</span>
-            </div>
-        </section>
-
-        <div class="cta-container">
-            <a href="borang.html" class="btn-primary">Teruskan ke Borang Penajaan →</a>
-        </div>
-    </div>
-
-    <footer>
-        © 2027 Surau Taman Pandan Mewah, Ampang, Selangor
-    </footer>
-</div>
-
-<script>
-    function copyAccount() {
-        const acc = "562245514498";
-        navigator.clipboard.writeText(acc).then(() => {
-            const btn = document.querySelector('.copy-btn');
-            btn.textContent = "Disalin!";
-            setTimeout(() => { btn.textContent = "Salin No. Akaun"; }, 2000);
-        });
-    }
-</script>
-
-</body>
-</html>
-```[cite: 1]
-
----
-
-### File 2: `borang.html` (Page 2 / Sponsorship Form)
-
-```html
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Borang Penajaan Ramadhan 1448H / 2027M</title>
-    <style>
-        :root {
-            --primary: #0b5d44;
-            --primary-dark: #073f2e;
-            --gold: #c9a227;
-            --bg: #f4f7f5;
-            --text: #1f2937;
-            --card: #ffffff;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            padding: 20px;
-        }
-        .container {
-            max-width: 820px;
-            margin: 0 auto;
-            background: var(--card);
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            overflow: hidden;
-            border-top: 6px solid var(--gold);
-        }
-        .top-bar {
-            padding: 15px 25px;
-            background: #e9efec;
-            border-bottom: 1px solid #d1dbd6;
-        }
-        .back-btn {
-            display: inline-block;
-            background: white;
-            color: var(--primary-dark);
-            border: 1px solid var(--primary);
-            padding: 8px 16px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.2s;
-        }
-        .back-btn:hover {
-            background: var(--primary);
-            color: white;
-        }
-        header {
-            background: var(--primary);
-            color: white;
-            text-align: center;
-            padding: 25px 20px;
-        }
-        header h1 {
-            font-size: 1.6rem;
-        }
-        form {
-            padding: 25px 30px;
-        }
+        /* Form Section */
         .section-card {
             border: 1px solid #d1d5db;
             border-radius: 10px;
@@ -326,9 +200,9 @@
             margin-bottom: 25px;
             background: #fafafa;
         }
-        .section-card h2 {
+        .section-card h3 {
             color: var(--primary);
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             margin-bottom: 10px;
             border-bottom: 2px solid var(--gold);
             padding-bottom: 5px;
@@ -368,9 +242,6 @@
         .form-group {
             display: flex;
             flex-direction: column;
-        }
-        .form-group.full {
-            grid-column: span 2;
         }
         label {
             font-size: 0.88rem;
@@ -436,12 +307,16 @@
         .btn-print:hover {
             background: #374151;
         }
+        footer {
+            text-align: center;
+            padding: 18px;
+            background: #e9efec;
+            font-size: 0.85rem;
+            color: #4b5563;
+        }
         @media (max-width: 600px) {
             .form-grid {
                 grid-template-columns: 1fr;
-            }
-            .form-group.full {
-                grid-column: span 1;
             }
         }
         @media print {
@@ -451,20 +326,52 @@
         }
     </style>
 </head>
-<body>
+<body id="top">
 
 <div class="container">
+    <!-- TOP BAR WITH BACK BUTTON -->
     <div class="top-bar">
-        <a href="index.html" class="back-btn">← Kembali ke Halaman Utama</a>
+        <a href="#top" class="back-btn">← Kembali ke Halaman Utama</a>
+        <a href="#borang-penajaan" class="jump-btn">Isi Borang Penajaan ↓</a>
     </div>
 
     <header>
-        <h1>Borang Penajaan Ihya' Ramadhan 1448H / 2027M</h1>
-        <p>Surau Taman Pandan Mewah, Ampang, Selangor</p>
+        <h3>RAMADAN KAREEM MUBARAK</h3>
+        <h1>BORANG IHYA’ RAMADHAN</h1>
+        <p>1448H / 2027M • Surau Taman Pandan Mewah, Ampang, Selangor</p>
     </header>
 
-    <form id="ramadhanForm">
-        <!-- 1. IFTAR -->
-        <div class="section-card">
-            <h2>1. Penajaan Berbuka Puasa / Iftar</h2>
-            <p class="desc">Untuk mengurus, membekal dan menyediakan juadah berbuka puasa (Iftar Jamae) termasuk minuman sejuk seramai +/- 80 orang dianggarkan RM1,
+    <div class="content">
+        <!-- MUKADIMAH -->
+        <section>
+            <h2>Mukadimah</h2>
+            <p>Pengurusan Surau Taman Pandan Mewah mengambil pendekatan memberi peluang dan ruang sepenuhnya kepada Jemaah untuk turut serta dalam program-program pengimarahan Ramadhan yang mulia ini.</p>
+        </section>
+
+        <!-- MAKLUMAT SUMBANGAN -->
+        <section>
+            <h2>Maklumat Sumbangan (Cek / Bank-In Online)</h2>
+            <div class="bank-box">
+                <p>Sumbangan boleh dibuat melalui akaun rasmi:</p>
+                <p class="bank-name">MAYBANK • SURAU TAMAN PANDAN MEWAH</p>
+                <div class="acc-number" id="accNum">5622 4551 4498</div>
+                <button type="button" class="copy-btn" onclick="copyAccount()">Salin No. Akaun</button>
+                <p><strong>Rujukan:</strong> Ramadan 2027</p>
+                <p class="whatsapp-note">
+                    Sila WhatsApp slip deposit ke:<br>
+                    <a href="https://wa.me/60126560299" target="_blank">012-656 0299 (Tn Hj Wan Mahadi)</a><br>
+                    untuk pengesahan dan rekod. Terima kasih.
+                </p>
+            </div>
+        </section>
+
+        <!-- AKTIVITI -->
+        <section>
+            <h2>Aktiviti Sepanjang Ramadhan 1448H / 2027M</h2>
+            <ul class="activities-grid">
+                <li>Iftar Jamae</li>
+                <li>Solat Tarawih 8 Rakaat</li>
+                <li>Tahlil Arwah</li>
+                <li>Moreh</li>
+                <li>Tadarus Al-Quran</li>
+                <li>Kuliah Subuh (Pagi
